@@ -95,6 +95,8 @@ QR codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 
 
 Code: MIT — see LICENSE. Third-party data keeps its own licence or terms, listed above.
 
+Found a problem? [Open an issue](https://github.com/duntik/tizen_game_quizboard/issues/new/choose) — please include your TV model and app version.
+
 ---
 
 ## Русский
@@ -193,3 +195,5 @@ QR-коды: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generato
 ## Лицензия
 
 Код: MIT — см. LICENSE. Данные третьих сторон — под своими лицензиями и условиями, они перечислены выше.
+
+Нашли проблему? [Откройте issue](https://github.com/duntik/tizen_game_quizboard/issues/new/choose) — укажите, пожалуйста, модель телевизора и версию приложения.
