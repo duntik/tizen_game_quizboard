@@ -38,13 +38,13 @@ docker run -d --name party --restart unless-stopped --network host \
   python3 /app/server.py --port 8787
 ```
 
-Проверка: `curl http://192.168.55.78:8787/health` → `{"ok":true,"name":"party-hub",…}`. Страница телефона: `http://192.168.55.78:8787/`. Состояние наборов данных: `http://192.168.55.78:8787/packs`.
+Проверка: `curl http://<IP хаба>:8787/health` → `{"ok":true,"name":"party-hub",…}`. Страница телефона: `http://<IP хаба>:8787/`. Состояние наборов данных: `http://<IP хаба>:8787/packs`.
 
 Без Docker: `python3 server.py --port 8787` (нужен только Python 3.8+).
 
 - Обновление: заменить файлы, `docker restart party`. Комнаты переживают перезапуск (файл `party-state.json`), наборы данных лежат в `data/`.
 - Новая игра — на сервере ничего делать не нужно. Новый набор данных — положить файл в `packs/`, перезапуск не нужен (подхватывается за 30 с).
-- Адрес хаба в играх по умолчанию `http://192.168.55.78:8787`; у сервера должен быть постоянный IP.
+- Адрес хаба задаётся в игре (`Party.configure`, `localStorage.PARTY_URL`) или при сборке `.wgt`: `kit/build.py --hub URL`; у сервера должен быть постоянный IP. В `.tpk` хаб встроен в само приложение.
 - Для наборов данных серверу нужен выход в интернет к `query.wikidata.org`, `*.wikipedia.org`, `commons.wikimedia.org`. Без интернета хаб работает и раздаёт то, что уже собрано.
 
 Options: `python3 server.py --help`. The useful ones:
@@ -111,7 +111,7 @@ message carries the room). With a 1.2 hub (or the cloud hub before its update) `
 `?l=` from the link, `room.lang` falls back to the TV's. `onError` messages of `party.js` are in the room language too.
 
 ### `Party.configure({url, remember, lang})`
-Sets the hub base URL (and, optionally, the room language — see above). Without it the URL is taken from `window.PARTY_URL`, then `localStorage.PARTY_URL`, then `window.PARTY_DEFAULT_HUB` (late 1.2.0 addition: baked into a build by `kit/build.py --hub URL`, e.g. the cloud hub for an LG TV at a friend's house), then `http://192.168.55.78:8787`. `remember: true` also stores it in `localStorage.PARTY_URL`. Call it before `Party.host`. `Party.url()` returns the URL in use.
+Sets the hub base URL (and, optionally, the room language — see above). Without it the URL is taken from `window.PARTY_URL`, then `localStorage.PARTY_URL`, then `window.PARTY_DEFAULT_HUB` (late 1.2.0 addition: baked into a build by `kit/build.py --hub URL`, e.g. the cloud hub for an LG TV at a friend's house), then `http://127.0.0.1:8787`. `remember: true` also stores it in `localStorage.PARTY_URL`. Call it before `Party.host`. `Party.url()` returns the URL in use.
 
 The join URL shown on the TV is built from this base URL (`<url>/?r=CODE`), so it must be the address phones can reach on Wi-Fi — never `localhost`.
 
