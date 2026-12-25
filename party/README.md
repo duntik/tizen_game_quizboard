@@ -111,7 +111,7 @@ message carries the room). With a 1.2 hub (or the cloud hub before its update) `
 `?l=` from the link, `room.lang` falls back to the TV's. `onError` messages of `party.js` are in the room language too.
 
 ### `Party.configure({url, remember, lang})`
-Sets the hub base URL (and, optionally, the room language — see above). Without it the URL is taken from `window.PARTY_URL`, then `localStorage.PARTY_URL`, then `window.PARTY_DEFAULT_HUB` (late 1.2.0 addition: baked into a build by `kit/build.py --hub URL`, e.g. the cloud hub for an LG TV at a friend's house), then `http://127.0.0.1:8787`. `remember: true` also stores it in `localStorage.PARTY_URL`. Call it before `Party.host`. `Party.url()` returns the URL in use.
+Sets the hub base URL (and, optionally, the room language — see above). Without it the URL is taken from `window.PARTY_URL`, then `localStorage.PARTY_URL`, then `window.PARTY_DEFAULT_HUB` (late 1.2.0 addition: baked into a build by `kit/build.py --hub URL`, e.g. the cloud hub for an LG TV at a friend's house); there is no built-in default. `remember: true` also stores it in `localStorage.PARTY_URL`. Call it before `Party.host`. `Party.url()` returns the URL in use.
 
 The join URL shown on the TV is built from this base URL (`<url>/?r=CODE`), so it must be the address phones can reach on Wi-Fi — never `localhost`.
 

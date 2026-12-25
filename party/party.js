@@ -2327,7 +2327,7 @@ var qrcode = function() {
    * Plain ES5: no modules, no build step, no dependencies. One global.
    * ==================================================================== */
 
-  var DEFAULT_URL = 'http://127.0.0.1:8787';
+  var DEFAULT_URL = '';
   var cfg = { url: null, lang: null };
 
   /* Room language (1.3.0): Party.host({lang}) > Party.configure({lang}) > TV.lang (tvkit 1.3) > 'ru'.
