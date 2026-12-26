@@ -46,9 +46,14 @@ Hub (`party/server.py`) running somewhere on your home network.
 ## Phones
 
 Scan the QR code on the TV with the phone camera. The phone must be on the same Wi-Fi as the TV. Nothing to
-install: the buzzer is a web page served by the TV itself, so it also works without internet. 2–8 players;
-any player in the lobby can be made the host. Late joiners start with 0, and after a TV restart
+install: the buzzer is a web page served by the TV itself, so it also works without internet. 2–8 players.
+In the lobby anyone can tap "Become the host" on their phone (or ask the current host to hand over), and the
+remote can pick the host too; with no host, the remote judges. Late joiners start with 0, and after a TV restart
 "Continue game" reopens the same room, board and scores.
+
+**The TV's buttons on the phones:** Without a host phone, «Next» after a question and the round break's button are on the players' phones; «Play again» / «Menu» on the result too. A majority of the players (half, rounded up) decides, the TV shows how many have pressed, and the remote works as before.
+
+**The TV stays awake while you play (`.tpk`):** each answer or button press on a phone, a new player joining or a key on the remote keeps the TV's screensaver away for the next 10 minutes, and a tap on a phone also closes a screensaver that is already on. When nobody has done anything for 10 minutes, the TV's own screensaver comes as usual about 2 minutes later, so an OLED screen is protected when everyone has left. Just having the game open or phones connected does not keep the TV on.
 
 ## Languages
 
@@ -94,6 +99,10 @@ QR codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 
 ## License
 
 Code: MIT — see LICENSE. Third-party data keeps its own licence or terms, listed above.
+
+Tested on a Samsung QE65S99HATXXU (Tizen 10). Needs Tizen 7.0 or newer.
+
+Found a problem? [Open an issue](https://github.com/duntik/tizen_game_quizboard/issues/new/choose) — please include your TV model and app version.
 
 ---
 
@@ -147,8 +156,13 @@ Party Hub (`party/server.py`) на каком-нибудь компьютере 
 
 Наведите камеру телефона на QR-код на экране. Телефон должен быть в той же сети Wi-Fi, что и телевизор.
 Ставить ничего не нужно: кнопка — это веб-страница, которую раздаёт сам телевизор, поэтому интернет не нужен.
-От 2 до 8 игроков; любого игрока в лобби можно сделать ведущим. Опоздавшие начинают с нуля, а после
+От 2 до 8 игроков. В лобби любой может нажать на телефоне «Стать ведущим» (или попросить нынешнего ведущего
+передать роль), ведущего можно выбрать и пультом; без ведущего судят пультом. Опоздавшие начинают с нуля, а после
 перезапуска телевизора «Продолжить игру» открывает ту же комнату, табло и счёт.
+
+**Кнопки телевизора на телефонах:** Без ведущего с телефоном «Дальше» после вопроса и кнопка перерыва между раундами есть на телефонах игроков; новая игра или меню на итогах — тоже. Решает большинство игроков (половина, с округлением вверх), телевизор показывает, сколько уже нажали, а пульт работает как раньше.
+
+**Телевизор не засыпает, пока вы играете (`.tpk`):** каждый ответ или нажатие кнопки на телефоне, новый игрок или кнопка пульта не дают включиться заставке телевизора следующие 10 минут, а нажатие на телефоне убирает заставку, если она уже появилась. Если 10 минут никто ничего не делает, заставка телевизора включается как обычно, примерно через 2 минуты, — так OLED-экран защищён, когда все разошлись. Просто открытая игра или подключённые телефоны телевизор не держат.
 
 ## Языки
 
@@ -193,3 +207,7 @@ QR-коды: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generato
 ## Лицензия
 
 Код: MIT — см. LICENSE. Данные третьих сторон — под своими лицензиями и условиями, они перечислены выше.
+
+Проверено на Samsung QE65S99HATXXU (Tizen 10). Нужен Tizen 7.0 или новее.
+
+Нашли проблему? [Откройте issue](https://github.com/duntik/tizen_game_quizboard/issues/new/choose) — укажите, пожалуйста, модель телевизора и версию приложения.
